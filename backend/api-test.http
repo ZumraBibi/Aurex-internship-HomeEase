@@ -1,0 +1,59 @@
+### 1. Login as Admin (Yahan se Token copy karein)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@homeservice.com",
+  "password": "password123"
+}
+
+### 2. Add New Home Service (Upar wala Token yahan paste karein)
+POST http://localhost:5000/api/services
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMGQyNmRlY2ZmY2UzYmEzODFiZDgzMSIsImlhdCI6MTc5NjAyNTA5MywiZXhwIjoxNzk4NjE3MDkzfQ.igjySBEUzt57UuCDD-i2GTEDwS6igtCSyeMb2tOCRAk
+
+{
+  "title": "AC Repair & Gas Refill",
+  "description": "Complete split and inverter AC servicing and gas refilling at home",
+  "category": "AC Repair",
+  "price": 2500,
+  "location": "Rawalpindi"
+}
+
+### 3. Get All Home Services (Saari services dekhne ke liye)
+GET http://localhost:5000/api/services
+
+### 4. Customer Login (Purane customer account se token lein)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "zumra@homeservice.com",
+  "password": "password123"
+}
+
+### 5. Book a Home Service (Customer Token aur Service ID lagayein)
+POST http://localhost:5000/api/bookings
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMGQyNTA5Y2ZmY2UzYmEzODFiZDgzMCIsImlhdCI6MTc5NjAyNTcxMywiZXhwIjoxNzk4NjE3NzEzfQ.qD7j7ifGGwKgoVEvXi4V1MbH3q2bpALB7sNYiClduH4
+
+{
+  "service": "6b0d2d61cffce3ba381bd835",
+  "date": "2026-12-05",
+  "timeSlot": "10:00 AM - 12:00 PM",
+  "address": "House 12, Street 4, Chaklala Scheme 3, Rawalpindi",
+  "notes": "Please call upon arrival"
+}
+
+### 6. Get My Bookings (Apni bookings dekhne ke liye)
+GET http://localhost:5000/api/bookings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMGQyNmRlY2ZmY2UzYmEzODFiZDgzMSIsImlhdCI6MTc5NjAyNTA5MywiZXhwIjoxNzk4NjE3MDkzfQ.igjySBEUzt57UuCDD-i2GTEDwS6igtCSyeMb2tOCRAk
+
+### Update Booking Status to Confirmed
+PUT http://localhost:5000/api/bookings/6b0d2dfccffce3ba381bd836
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMGQyNmRlY2ZmY2UzYmEzODFiZDgzMSIsImlhdCI6MTc5NjAyNTA5MywiZXhwIjoxNzk4NjE3MDkzfQ.igjySBEUzt57UuCDD-i2GTEDwS6igtCSyeMb2tOCRAk
+
+{
+  "status": "Confirmed"
+}

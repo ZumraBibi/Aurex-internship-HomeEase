@@ -2,7 +2,7 @@
 1. **Problem Statement & User Roles (Task 1.1)**
 
 **Problem Statement:** Finding reliable, punctual, and verified professionals for household tasks like plumbing, electrical work, and cleaning is often difficult. HomeEase is a full-stack web platform that connects customers with verified service providers through a streamlined booking workflow.
-**Customer: **Browses available home services, selects a preferred date and time slot, books a service, and tracks booking statuses.
+**Customer:**Browses available home services, selects a preferred date and time slot, books a service, and tracks booking statuses.
 **Service Provider (Worker):** Views assigned jobs on their dashboard and updates the job status to "Completed" once the task is finished.
 **Admin:**Manages the entire platform, adds or updates services, reviews incoming bookings, and assigns jobs to available Service Providers.
 
